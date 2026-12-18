@@ -27,7 +27,7 @@ async function writePoliticianRankingFile() {
 			where: {
 				memberships: {
 					some: {
-						end_date: { eq: null },
+						is_current: { eq: true },
 						post: {
 							organization: {
 								classification: {
@@ -58,7 +58,7 @@ async function writePoliticianRankingFile() {
 				memberships: {
 					__args: {
 						where: {
-							end_date: { eq: null },
+							is_current: { eq: true },
 							post: {
 								organization: {
 									classification: {

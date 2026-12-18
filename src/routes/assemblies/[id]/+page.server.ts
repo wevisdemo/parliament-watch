@@ -104,8 +104,9 @@ export async function load({ params }) {
 		if (!assemblyMembership) return false;
 
 		return (
-			!assemblyMembership.end_date ||
+			assemblyMembership.is_current ||
 			(assembly.dissolution_date &&
+				assemblyMembership.end_date &&
 				!dayjs(assembly.dissolution_date).isAfter(assemblyMembership.end_date))
 		);
 	});

@@ -168,6 +168,13 @@ describe('format Thai date ranges', () => {
 		expect(formatDateRange('2024-01-01', null)).toBe('1 มกราคม 2567 - ปัจจุบัน');
 	});
 
+	it('formats unknown dates by whether the range is current', () => {
+		expect(formatDateRange('2024-01-01', null, { isCurrent: false })).toBe(
+			'1 มกราคม 2567 - ไม่ทราบ'
+		);
+		expect(formatDateRange(null, null, { isCurrent: true })).toBe('ไม่ทราบ - ปัจจุบัน');
+	});
+
 	it('formats full range', () => {
 		expect(formatDateRange('2024-01-01', '2024-12-31', { hideDay: true })).toBe(
 			'มกราคม 2567 - ธันวาคม 2567'

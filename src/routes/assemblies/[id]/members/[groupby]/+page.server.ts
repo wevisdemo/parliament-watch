@@ -113,24 +113,27 @@ function getPoliticianSummary(
 			? 'แบ่งเขต'
 			: undefined;
 
+	const isActive =
+		!assemblyMembership ||
+		assemblyMembership.is_current ||
+		(!!dissolutionDate &&
+			!!assemblyMembership.end_date &&
+			assemblyMembership.end_date.localeCompare(dissolutionDate) >= 0);
+
 	return {
 		id,
 		name,
 		avatar: image ?? undefined,
-		isActive:
-			!assemblyMembership?.end_date ||
-			(!!dissolutionDate && assemblyMembership.end_date.localeCompare(dissolutionDate) >= 0),
+		isActive,
 		partyName: partyMembership?.post?.organization?.name,
 		partyLogo: partyMembership?.post?.organization?.image ?? undefined,
-		role:
-			assemblyMembership?.end_date &&
-			(!dissolutionDate || assemblyMembership.end_date.localeCompare(dissolutionDate) < 0)
-				? 'พ้นสภาพก่อนสภาหมดอายุ'
-				: assemblyMembership?.list_number
-					? `บัญชีรายชื่อ ลำดับ ${assemblyMembership?.list_number}`
-					: assemblyMembership?.province && assemblyMembership.district_number
-						? `${assemblyMembership?.province} เขต ${assemblyMembership.district_number}`
-						: assemblyMembership?.label,
+		role: !isActive
+			? 'พ้นสภาพก่อนสภาหมดอายุ'
+			: assemblyMembership?.list_number
+				? `บัญชีรายชื่อ ลำดับ ${assemblyMembership?.list_number}`
+				: assemblyMembership?.province && assemblyMembership.district_number
+					? `${assemblyMembership?.province} เขต ${assemblyMembership.district_number}`
+					: assemblyMembership?.label,
 		candidateType,
 		assemblyRoleName: assemblyMembership?.post?.role
 	};

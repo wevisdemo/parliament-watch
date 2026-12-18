@@ -10,7 +10,7 @@ interface BillProposerInput {
 	memberships: MembershipInput[];
 }
 
-interface MembershipInput extends Pick<Membership, 'start_date' | 'end_date'> {
+interface MembershipInput extends Pick<Membership, 'start_date' | 'end_date' | 'is_current'> {
 	post: {
 		organization: {
 			id: string;
@@ -38,7 +38,9 @@ export function getInvolvedPartyIdSet(bill: BillInput, proposedDate = dayjs(bill
 
 function getOrgIdFromMembershipOnDate(memberships: MembershipInput[], date: Dayjs) {
 	return memberships.find(
-		({ start_date, end_date }) =>
-			!date.isBefore(start_date) && (!end_date || !date.isAfter(end_date))
+		({ start_date, end_date, is_current }) =>
+			!!start_date &&
+			!date.isBefore(start_date) &&
+			(is_current || (!!end_date && !date.isAfter(end_date)))
 	)?.post?.organization?.id;
 }

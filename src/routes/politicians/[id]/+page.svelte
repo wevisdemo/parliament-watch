@@ -22,10 +22,6 @@
 
 	let currentNavElementIndex = $state(0);
 
-	function isCurrent({ end_date }: { end_date: string | null }): boolean {
-		return end_date === null;
-	}
-
 	onMount(() => {
 		if (window.matchMedia('(min-width: 672px)').matches) {
 			const scroller = scrollama();
@@ -47,14 +43,14 @@
 	let partyMemberships = $derived(
 		politician.memberships.filter((m) => m.post.organization.classification === 'POLITICAL_PARTY')
 	);
-	let currentPartyMembership = $derived(partyMemberships.find(isCurrent));
+	let currentPartyMembership = $derived(partyMemberships.find((m) => m.is_current));
 	let currentPartyRole = $derived(currentPartyMembership?.post.role);
 	let currentParty = $derived(currentPartyMembership?.post.organization);
 	let membershipInEachParties = $derived(groups(partyMemberships, (m) => m.post.organization.name));
 	let assemblyMemberships = $derived(
 		politician.memberships.filter((m) => m.post.organization.classification !== 'POLITICAL_PARTY')
 	);
-	let currentAssemblyMemberships = $derived(assemblyMemberships.filter(isCurrent));
+	let currentAssemblyMemberships = $derived(assemblyMemberships.filter((m) => m.is_current));
 	let hasPersonalInfo = $derived(
 		[
 			politician.gender,
@@ -88,9 +84,7 @@
 					{politician.name}
 				</h1>
 				<PositionStatus
-					isActive={currentAssemblyMemberships.some(
-						(m) => isCurrent(m) && !m.post.organization.dissolution_date
-					)}
+					isActive={currentAssemblyMemberships.some((m) => !m.post.organization.dissolution_date)}
 				/>
 				{#if currentAssemblyMemberships.length}
 					<h2 class="heading-01 -mb-2">ตำแหน่งปัจจุบัน</h2>
@@ -239,14 +233,18 @@
 					<div>
 						<h3 class="heading-02">{assemblyMemberships.length} ตำแหน่งทางการเมือง</h3>
 						<ul class="ml-8 list-disc">
-							{#each assemblyMemberships as { post, start_date, end_date }, idx (idx)}
+							{#each assemblyMemberships as { post, start_date, end_date, is_current }, idx (idx)}
 								<li>
 									{post.role}
 									<a class="text-black underline" href="/assemblies/{post.organization.id}">
 										{post.organization.name}
 									</a>
 									<span class="body-compact-02 text-gray-60">
-										({formatDateRange(start_date, end_date, { shortMonth: true, hideDay: true })})
+										({formatDateRange(start_date, end_date, {
+											shortMonth: true,
+											hideDay: true,
+											isCurrent: is_current
+										})})
 									</span>
 								</li>
 							{/each}

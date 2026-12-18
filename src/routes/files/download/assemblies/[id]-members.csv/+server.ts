@@ -56,13 +56,13 @@ export async function GET({ params }) {
 									...(dissolution_date
 										? {
 												start_date: { lte: dissolution_date },
-												OR: [{ end_date: { gte: dissolution_date } }, { end_date: { eq: null } }]
+												OR: [{ end_date: { gte: dissolution_date } }, { is_current: { eq: true } }]
 											}
 										: {
-												end_date: { eq: null }
+												is_current: { eq: true }
 											})
 								},
-								sort: [{ start_date: 'DESC' }],
+								sort: [{ order: 'DESC' }],
 								limit: 1
 							},
 							post: {

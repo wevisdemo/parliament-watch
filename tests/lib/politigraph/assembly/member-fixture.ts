@@ -8,8 +8,9 @@ interface MembershipFixture {
 	province?: string | null;
 	label?: string;
 	role?: string;
-	start_date?: string;
+	start_date?: string | null;
 	end_date?: string | null;
+	is_current?: boolean;
 }
 
 interface MemberFixture {
@@ -31,7 +32,8 @@ export function createMembership({
 	label = '',
 	role = 'สมาชิกสภาผู้แทนราษฎร',
 	start_date = '2023-01-01',
-	end_date = null
+	end_date = null,
+	is_current = end_date === null
 }: MembershipFixture = {}) {
 	return {
 		label,
@@ -40,6 +42,7 @@ export function createMembership({
 		province,
 		start_date,
 		end_date,
+		is_current,
 		post: {
 			role,
 			organization: {

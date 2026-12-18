@@ -113,15 +113,16 @@ export function formatThaiDate(date: DateConstructor, options?: FormatOptions): 
 export function formatDateRange(
 	dateStart?: DateConstructor | null,
 	dateEnd?: DateConstructor | null,
-	options?: FormatOptions
+	options?: FormatOptions & { isCurrent?: boolean }
 ): string | undefined {
 	const startStr = dateStart ? formatThaiDate(dateStart, options ?? {}) : undefined;
 	const endStr = dateEnd ? formatThaiDate(dateEnd, options ?? {}) : undefined;
 	const isYearMode = options?.hideMonth;
 
-	if (!startStr && !endStr) return undefined;
+	if (!startStr && !endStr) return options?.isCurrent ? 'ไม่ทราบ - ปัจจุบัน' : undefined;
 	if (!startStr && endStr) return `${isYearMode ? 'ก่อนปี' : 'ก่อน'} ${endStr}`;
-	if (startStr && !endStr) return `${startStr} - ปัจจุบัน`;
+	if (startStr && !endStr)
+		return `${startStr} - ${options?.isCurrent === false ? 'ไม่ทราบ' : 'ปัจจุบัน'}`;
 	if (startStr == endStr) return `${startStr}`;
 	return `${startStr} - ${endStr}`;
 }

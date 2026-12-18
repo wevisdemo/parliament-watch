@@ -25,7 +25,7 @@ export async function queryPoliticiansVote(voteEvent: {
 						__args: {
 							where: {
 								start_date: { lte: voteEvent.start_date },
-								OR: [{ end_date: { eq: null } }, { end_date: { gte: voteEvent.start_date } }],
+								OR: [{ is_current: { eq: true } }, { end_date: { gte: voteEvent.start_date } }],
 								post: {
 									organization: {
 										id: { in: voteEvent.organizations.map((o) => o.id) }

@@ -26,7 +26,7 @@ export function createBillFieldsForProposer<S extends BillGenqlSelection>(
 						where: {
 							...(proposalDate !== undefined && {
 								start_date: { lte: proposalDate },
-								OR: [{ end_date: { eq: null } }, { end_date: { gte: proposalDate } }]
+								OR: [{ is_current: { eq: true } }, { end_date: { gte: proposalDate } }]
 							}),
 							post: {
 								organization: {
@@ -39,6 +39,7 @@ export function createBillFieldsForProposer<S extends BillGenqlSelection>(
 					},
 					start_date: true,
 					end_date: true,
+					is_current: true,
 					post: {
 						label: true,
 						organization: {
@@ -59,12 +60,16 @@ export function createBillFieldsForProposer<S extends BillGenqlSelection>(
 interface MembershipPeriod {
 	start_date: string | null;
 	end_date: string | null;
+	is_current: boolean;
 }
 
-function isMembershipActiveOn({ start_date, end_date }: MembershipPeriod, date: string | null) {
+function isMembershipActiveOn(
+	{ start_date, end_date, is_current }: MembershipPeriod,
+	date: string | null
+) {
 	if (!date || !start_date) return false;
 
-	return start_date <= date && (end_date === null || end_date >= date);
+	return start_date <= date && (is_current || (end_date !== null && end_date >= date));
 }
 
 /** JS equivalent of the membership date filter in `createBillFieldsForProposer`. */

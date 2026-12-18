@@ -77,6 +77,7 @@ export async function load() {
 						},
 						start_date: true,
 						end_date: true,
+						is_current: true,
 						post: {
 							organization: {
 								id: true
@@ -101,6 +102,7 @@ export async function load() {
 					},
 					start_date: true,
 					end_date: true,
+					is_current: true,
 					post: {
 						organization: {
 							id: true

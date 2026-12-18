@@ -174,6 +174,7 @@ async function queryBillsInTerm(where: BillWhere) {
 						},
 						start_date: true,
 						end_date: true,
+						is_current: true,
 						post: {
 							organization: {
 								id: true
@@ -198,6 +199,7 @@ async function queryBillsInTerm(where: BillWhere) {
 					},
 					start_date: true,
 					end_date: true,
+					is_current: true,
 					post: {
 						organization: {
 							id: true

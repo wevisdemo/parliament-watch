@@ -13,7 +13,7 @@ export async function GET({ params }) {
 				memberships: {
 					__args: {
 						where: {
-							end_date: { eq: null },
+							is_current: { eq: true },
 							post: {
 								organization: {
 									classification: {

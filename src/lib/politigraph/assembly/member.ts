@@ -72,12 +72,12 @@ export async function queryAssemblyMembers({
 										classification: { eq: 'POLITICAL_PARTY' }
 									}
 								},
-								OR: [{ end_date: { eq: null } }, { end_date: { gte: founding_date } }],
+								OR: [{ is_current: { eq: true } }, { end_date: { gte: founding_date } }],
 								...(dissolution_date ? { start_date: { lte: dissolution_date } } : {})
 							}
 						]
 					},
-					sort: [{ start_date: 'DESC' }]
+					sort: [{ order: 'DESC' }]
 				},
 				label: true,
 				list_number: true,
@@ -85,6 +85,7 @@ export async function queryAssemblyMembers({
 				province: true,
 				start_date: true,
 				end_date: true,
+				is_current: true,
 				post: {
 					role: true,
 					organization: {
@@ -112,7 +113,7 @@ export async function queryAssemblyMembers({
 										}
 									}
 								},
-								sort: [{ start_date: 'DESC' }]
+								sort: [{ order: 'DESC' }]
 							},
 							post: {
 								role: true

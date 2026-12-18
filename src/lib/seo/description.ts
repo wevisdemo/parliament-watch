@@ -11,14 +11,14 @@ const joinClauses = (...clauses: Clause[]) => clauses.filter(Boolean).join(' ');
 const formatShortDate = (date: string) => formatThaiDate(date, { shortMonth: true });
 
 interface Membership {
-	end_date: string | null;
+	is_current: boolean;
 	post: { role: string; organization: { classification: string; name: string } };
 }
 
 const isParty = ({ post }: Membership) => post.organization.classification === 'POLITICAL_PARTY';
 
 export function describePolitician(memberships: Membership[]): string {
-	const current = memberships.filter(({ end_date }) => !end_date);
+	const current = memberships.filter(({ is_current }) => is_current);
 	const position = current.find((m) => !isParty(m))?.post.role;
 	const party = current.find(isParty)?.post.organization.name;
 

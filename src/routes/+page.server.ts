@@ -56,7 +56,7 @@ export async function load() {
 				memberships: {
 					__args: {
 						where: {
-							end_date: { eq: null },
+							is_current: { eq: true },
 							post: {
 								organization: {
 									classification: {

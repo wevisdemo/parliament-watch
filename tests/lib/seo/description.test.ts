@@ -8,13 +8,8 @@ import {
 import { DefaultVoteOption } from '$models/voting';
 import { describe, expect, it } from 'vitest';
 
-const membership = (
-	classification: string,
-	name: string,
-	role: string,
-	end_date: string | null
-) => ({
-	end_date,
+const membership = (classification: string, name: string, role: string, is_current: boolean) => ({
+	is_current,
 	post: { role, organization: { classification, name } }
 });
 
@@ -22,17 +17,17 @@ describe('describePolitician', () => {
 	it('starts with the current position and party', () => {
 		expect(
 			describePolitician([
-				membership('HOUSE_OF_REPRESENTATIVE', 'สภาผู้แทนราษฎร ชุดที่ 26', 'สส.บัญชีรายชื่อ', null),
-				membership('POLITICAL_PARTY', 'เก่า', 'สมาชิก', '2020-01-01'),
-				membership('POLITICAL_PARTY', 'ตัวอย่าง', 'สมาชิก', null)
+				membership('HOUSE_OF_REPRESENTATIVE', 'สภาผู้แทนราษฎร ชุดที่ 26', 'สส.บัญชีรายชื่อ', true),
+				membership('POLITICAL_PARTY', 'เก่า', 'สมาชิก', false),
+				membership('POLITICAL_PARTY', 'ตัวอย่าง', 'สมาชิก', true)
 			])
 		).toBe('สส.บัญชีรายชื่อ พรรคตัวอย่าง ดูประวัติการดำรงตำแหน่ง การลงมติ และสถิติการขาดประชุม');
 	});
 
 	it('drops the position and party when nothing is current', () => {
-		expect(
-			describePolitician([membership('HOUSE_OF_SENATE', 'วุฒิสภา', 'สว.', '2024-01-01')])
-		).toBe('ดูประวัติการดำรงตำแหน่ง การลงมติ และสถิติการขาดประชุม');
+		expect(describePolitician([membership('HOUSE_OF_SENATE', 'วุฒิสภา', 'สว.', false)])).toBe(
+			'ดูประวัติการดำรงตำแหน่ง การลงมติ และสถิติการขาดประชุม'
+		);
 	});
 });
 

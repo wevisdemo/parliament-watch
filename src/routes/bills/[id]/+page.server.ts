@@ -115,7 +115,7 @@ export async function load({ params }) {
 					__args: {
 						where: {
 							start_date: { lte: bill.proposal_date },
-							OR: [{ end_date: { eq: null } }, { end_date: { gte: bill.proposal_date } }],
+							OR: [{ is_current: { eq: true } }, { end_date: { gte: bill.proposal_date } }],
 							post: {
 								organization: {
 									classification: {

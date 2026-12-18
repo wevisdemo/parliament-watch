@@ -4,10 +4,12 @@ import { describe, expect, it } from 'vitest';
 const partyMembership = (
 	organizationId: string,
 	start_date: string,
-	end_date: string | null = null
+	end_date: string | null = null,
+	is_current = end_date === null
 ) => ({
 	start_date,
 	end_date,
+	is_current,
 	post: { organization: { id: organizationId } }
 });
 
@@ -40,10 +42,22 @@ describe('getInvolvedPartyIdSet', () => {
 		expect([...parties]).toEqual([]);
 	});
 
+	it('should skip a membership that ended on an unknown date', () => {
+		const parties = getInvolvedPartyIdSet(
+			billWith([partyMembership('party-a', '2023-01-01', null, false)])
+		);
+
+		expect([...parties]).toEqual([]);
+	});
+
 	it('should not throw when a matching membership has no post', () => {
 		const parties = getInvolvedPartyIdSet({
 			proposal_date: '2023-06-01',
-			creators: [{ memberships: [{ start_date: '2023-01-01', end_date: null, post: null }] }],
+			creators: [
+				{
+					memberships: [{ start_date: '2023-01-01', end_date: null, is_current: true, post: null }]
+				}
+			],
 			co_creators: []
 		});
 

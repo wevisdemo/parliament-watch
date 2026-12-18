@@ -47,10 +47,11 @@ export async function load({ params }) {
 							}
 						}
 					},
-					sort: [{ end_date: 'DESC' }]
+					sort: [{ order: 'DESC' }]
 				},
 				start_date: true,
 				end_date: true,
+				is_current: true,
 				post: {
 					role: true,
 					organization: {
