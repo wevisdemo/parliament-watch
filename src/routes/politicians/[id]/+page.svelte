@@ -14,6 +14,7 @@
 	import Section from '$components/politicians/Section.svelte';
 	import SideNav from '$components/politicians/SideNav.svelte';
 	import { formatDateRange, formatThaiDate } from '$lib/date.js';
+	import { getMembershipDetail } from '$lib/politigraph/assembly/membership-detail';
 	import { groups } from 'd3-array';
 	import dayjs from 'dayjs';
 	import scrollama from 'scrollama';
@@ -90,9 +91,11 @@
 				{#if currentAssemblyMemberships.length}
 					<h2 class="heading-01 -mb-2">ตำแหน่งปัจจุบัน</h2>
 					<ul class="body-01 ml-8 list-disc">
-						{#each currentAssemblyMemberships as { post }, idx (idx)}
+						{#each currentAssemblyMemberships as membership, idx (idx)}
+							{@const { post } = membership}
 							<li>
-								{post.role} ใน
+								{post.role}
+								{getMembershipDetail(membership) ?? ''} ใน
 								<a class="text-black" href="/assemblies/{post.organization.id}"
 									>{post.organization.name}</a
 								>
@@ -234,9 +237,12 @@
 					<div>
 						<h3 class="heading-02">{assemblyMemberships.length} ตำแหน่งทางการเมือง</h3>
 						<ul class="ml-8 list-disc">
-							{#each assemblyMemberships as { post, start_date, end_date, is_current }, idx (idx)}
+							{#each assemblyMemberships as membership, idx (idx)}
+								{@const { post, start_date, end_date, is_current } = membership}
 								<li>
 									{post.role}
+									{getMembershipDetail(membership) ?? ''}
+									ใน
 									<a class="text-black underline" href="/assemblies/{post.organization.id}">
 										{post.organization.name}
 									</a>

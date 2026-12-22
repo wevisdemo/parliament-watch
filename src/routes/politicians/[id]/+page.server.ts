@@ -52,6 +52,10 @@ export async function load({ params }) {
 				start_date: true,
 				end_date: true,
 				is_current: true,
+				label: true,
+				province: true,
+				district_number: true,
+				list_number: true,
 				post: {
 					role: true,
 					organization: {
