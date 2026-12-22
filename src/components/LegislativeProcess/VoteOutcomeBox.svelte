@@ -3,10 +3,11 @@
 	import { DefaultVotingResult } from '$models/voting';
 	import GrayBox from './GrayBox.svelte';
 	import VerticalGrayLine from './VerticalGrayLine.svelte';
+	import type { Snippet } from 'svelte';
 
 	interface Props {
 		passedDescription: string;
-		failedDescription: string;
+		failedDescription: string | Snippet;
 	}
 
 	let { passedDescription, failedDescription }: Props = $props();
@@ -21,7 +22,11 @@
 		<VerticalGrayLine />
 		<div class="w-full pl-2">
 			<VotingResultTag class="m-0" result={DefaultVotingResult.Failed} />
-			<p class="body-02">{failedDescription}</p>
+			{#if typeof failedDescription === 'string'}
+				<p class="body-02">{failedDescription}</p>
+			{:else}
+				{@render failedDescription()}
+			{/if}
 		</div>
 	</div>
 </GrayBox>
