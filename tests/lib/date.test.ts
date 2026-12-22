@@ -170,9 +170,13 @@ describe('format Thai date ranges', () => {
 
 	it('formats unknown dates by whether the range is current', () => {
 		expect(formatDateRange('2024-01-01', null, { isCurrent: false })).toBe(
-			'1 มกราคม 2567 - ไม่ทราบ'
+			'1 มกราคม 2567 - ไม่ทราบวันที่สิ้นสุด'
 		);
-		expect(formatDateRange(null, null, { isCurrent: true })).toBe('ไม่ทราบ - ปัจจุบัน');
+		expect(formatDateRange(null, '2024-01-01', { isCurrent: false })).toBe(
+			'ไม่ทราบวันที่เริ่ม - 1 มกราคม 2567'
+		);
+		expect(formatDateRange(null, null, { isCurrent: false })).toBe('ไม่ทราบวันที่เริ่ม-สิ้นสุด');
+		expect(formatDateRange(null, null, { isCurrent: true })).toBe('ไม่ทราบวันที่เริ่ม - ปัจจุบัน');
 	});
 
 	it('formats full range', () => {

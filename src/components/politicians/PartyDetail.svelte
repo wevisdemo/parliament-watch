@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { formatDateRange } from '$lib/date';
 	import type { Membership, Post } from '$lib/politigraph/genql';
+	import MembershipDateRange from './MembershipDateRange.svelte';
 
 	interface Props {
 		party: string;
@@ -21,12 +22,12 @@
 	<!-- TODO: add links -->
 	<span class="text-black">{party}</span>
 	<span class="text-gray-60">
-		({formatDateRange(partyFrom, partyTo, {
-			shortMonth: true,
-			hideDay: true,
-			shortYear: true,
-			isCurrent: isCurrentParty
-		})})
+		<MembershipDateRange
+			start={partyFrom}
+			end={partyTo}
+			isCurrent={isCurrentParty}
+			options={{ shortMonth: true, hideDay: true, shortYear: true }}
+		/>
 	</span>
 	<span class="label-01 block">
 		ตำแหน่ง :

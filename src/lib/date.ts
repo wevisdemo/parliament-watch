@@ -119,10 +119,18 @@ export function formatDateRange(
 	const endStr = dateEnd ? formatThaiDate(dateEnd, options ?? {}) : undefined;
 	const isYearMode = options?.hideMonth;
 
-	if (!startStr && !endStr) return options?.isCurrent ? 'ไม่ทราบ - ปัจจุบัน' : undefined;
-	if (!startStr && endStr) return `${isYearMode ? 'ก่อนปี' : 'ก่อน'} ${endStr}`;
+	const isUnknownAware = options?.isCurrent !== undefined;
+
+	if (!startStr && !endStr) {
+		if (options?.isCurrent) return 'ไม่ทราบวันที่เริ่ม - ปัจจุบัน';
+		return isUnknownAware ? 'ไม่ทราบวันที่เริ่ม-สิ้นสุด' : undefined;
+	}
+	if (!startStr && endStr)
+		return isUnknownAware
+			? `ไม่ทราบวันที่เริ่ม - ${endStr}`
+			: `${isYearMode ? 'ก่อนปี' : 'ก่อน'} ${endStr}`;
 	if (startStr && !endStr)
-		return `${startStr} - ${options?.isCurrent === false ? 'ไม่ทราบ' : 'ปัจจุบัน'}`;
+		return `${startStr} - ${options?.isCurrent === false ? 'ไม่ทราบวันที่สิ้นสุด' : 'ปัจจุบัน'}`;
 	if (startStr == endStr) return `${startStr}`;
 	return `${startStr} - ${endStr}`;
 }

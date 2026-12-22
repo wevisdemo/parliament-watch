@@ -7,13 +7,14 @@
 	import Share from '$components/Share/Share.svelte';
 	import General from '$components/icons/GeneralIcon.svelte';
 	import Politician from '$components/icons/PoliticianIcon.svelte';
+	import MembershipDateRange from '$components/politicians/MembershipDateRange.svelte';
 	import PartyDetail from '$components/politicians/PartyDetail.svelte';
 	import PartyMembershipDateDisclaimer from '$components/politicians/PartyMembershipDateDisclaimer.svelte';
 	import PoliticianVoteSummary from '$components/politicians/PoliticianVoteSummary.svelte';
 	import PositionStatus from '$components/politicians/PositionStatus.svelte';
 	import Section from '$components/politicians/Section.svelte';
 	import SideNav from '$components/politicians/SideNav.svelte';
-	import { formatDateRange, formatThaiDate } from '$lib/date.js';
+	import { formatThaiDate } from '$lib/date.js';
 	import { getMembershipDetail } from '$lib/politigraph/assembly/membership-detail';
 	import { groups } from 'd3-array';
 	import dayjs from 'dayjs';
@@ -235,7 +236,10 @@
 				{/snippet}
 				{#if assemblyMemberships.length}
 					<div>
-						<h3 class="heading-02">{assemblyMemberships.length} ตำแหน่งทางการเมือง</h3>
+						<div class="flex items-baseline gap-2">
+							<h3 class="heading-02">{assemblyMemberships.length} ตำแหน่งทางการเมือง</h3>
+							<span class="label-01 text-gray-60">เรียงจากใหม่ไปเก่า</span>
+						</div>
 						<ul class="ml-8 list-disc">
 							{#each assemblyMemberships as membership, idx (idx)}
 								{@const { post, start_date, end_date, is_current } = membership}
@@ -247,11 +251,12 @@
 										{post.organization.name}
 									</a>
 									<span class="body-compact-02 text-gray-60">
-										({formatDateRange(start_date, end_date, {
-											shortMonth: true,
-											hideDay: true,
-											isCurrent: is_current
-										})})
+										<MembershipDateRange
+											start={start_date}
+											end={end_date}
+											isCurrent={is_current}
+											options={{ shortMonth: true, hideDay: true }}
+										/>
 									</span>
 								</li>
 							{/each}
@@ -261,7 +266,10 @@
 				{#if membershipInEachParties.length}
 					<hr class="m-0 box-border w-full border-0 border-t border-solid border-gray-20" />
 					<div>
-						<h3 class="heading-02">{membershipInEachParties.length} พรรคที่เคยสังกัด</h3>
+						<div class="flex items-baseline gap-2">
+							<h3 class="heading-02">{membershipInEachParties.length} พรรคที่เคยสังกัด</h3>
+							<span class="label-01 text-gray-60">เรียงจากใหม่ไปเก่า</span>
+						</div>
 						<ul class="ml-8 flex list-disc flex-col gap-[2px]">
 							{#each membershipInEachParties as [party, memberships] (party)}
 								<PartyDetail {party} {memberships} />
