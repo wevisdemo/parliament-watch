@@ -8,6 +8,7 @@
 	import General from '$components/icons/GeneralIcon.svelte';
 	import Politician from '$components/icons/PoliticianIcon.svelte';
 	import PartyDetail from '$components/politicians/PartyDetail.svelte';
+	import PartyMembershipDateDisclaimer from '$components/politicians/PartyMembershipDateDisclaimer.svelte';
 	import PoliticianVoteSummary from '$components/politicians/PoliticianVoteSummary.svelte';
 	import PositionStatus from '$components/politicians/PositionStatus.svelte';
 	import Section from '$components/politicians/Section.svelte';
@@ -260,6 +261,9 @@
 								<PartyDetail {party} {memberships} />
 							{/each}
 						</ul>
+						<p class="label-01 mt-2 text-gray-60">
+							หมายเหตุ: <PartyMembershipDateDisclaimer />
+						</p>
 					</div>
 				{/if}
 			</Section>

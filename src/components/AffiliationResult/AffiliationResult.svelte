@@ -1,5 +1,6 @@
 <script lang="ts">
 	import VoteChartTooltip from '$components/VoteChartTooltip/VoteChartTooltip.svelte';
+	import PartyMembershipDateDisclaimer from '$components/politicians/PartyMembershipDateDisclaimer.svelte';
 	import {
 		findHighestVote,
 		sumVotesByOption,
@@ -198,6 +199,7 @@
 			สส. ที่ไม่มีสังกัดพรรคร่วมลงมติ เพราะอาจอยู่ระหว่างการย้ายพรรคการเมือง
 			หรือเพิ่งโดนขับออกจากพรรค เป็นต้น ตามรัฐธรรมนูญ 60 สส. ต้องสังกัดพรรคใหม่ภายใน 30 วัน
 			ในกรณีที่ถูกขับออก และ 60 วันในกรณียุบพรรค ไม่เช่นนั้นจะพ้นสภาพ
+			<PartyMembershipDateDisclaimer />
 		</p>
 	{/if}
 </div>
