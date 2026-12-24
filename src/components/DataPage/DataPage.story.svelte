@@ -79,7 +79,7 @@
 	let unit = $state('มติ');
 </script>
 
-<Hst.Story title="DataPage" layout={{ type: 'single', iframe: true }}>
+<Hst.Story title="DataPage" layout={{ type: 'single' }}>
 	<div class="body-02 bg-white font-sans">
 		<DataPage
 			{unit}

@@ -61,7 +61,7 @@
 	};
 </script>
 
-<Hst.Story title="SearchResult" layout={{ type: 'grid', width: '350px' }}>
+<Hst.Story title="SearchResult" layout={{ type: 'grid', width: 350 }}>
 	<Hst.Variant title="Loading">
 		<SearchResult isLoading />
 	</Hst.Variant>

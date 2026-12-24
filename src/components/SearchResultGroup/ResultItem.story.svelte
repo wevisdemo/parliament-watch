@@ -39,7 +39,7 @@
 	];
 </script>
 
-<Hst.Story title="ResultItem" layout={{ type: 'grid', width: '350px' }}>
+<Hst.Story title="ResultItem" layout={{ type: 'grid', width: 350 }}>
 	{#each resultItems as { title, item } (title)}
 		<Hst.Variant {title}>
 			<ResultItem {item} />
