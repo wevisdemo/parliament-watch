@@ -97,6 +97,12 @@ export async function queryAssemblyMembers({
 						memberships: {
 							__args: {
 								where: {
+									...(dissolution_date
+										? {
+												start_date: { lte: dissolution_date },
+												OR: [{ is_current: { eq: true } }, { end_date: { gte: dissolution_date } }]
+											}
+										: { is_current: { eq: true } }),
 									post: {
 										role: { startsWith: 'พรรคฝ่าย' },
 										organization: {

@@ -8,6 +8,11 @@ export async function queryPoliticiansVote(voteEvent: {
 	end_date: string;
 	organizations: { id: string }[];
 }) {
+	const activeOnVoteDate = {
+		start_date: { lte: voteEvent.start_date },
+		OR: [{ is_current: { eq: true } }, { end_date: { gte: voteEvent.start_date } }]
+	};
+
 	const { voteEvents, posts } = await graphql.query({
 		__name: 'VoteEventPoliticianVotes',
 		voteEvents: {
@@ -24,8 +29,7 @@ export async function queryPoliticiansVote(voteEvent: {
 					memberships: {
 						__args: {
 							where: {
-								start_date: { lte: voteEvent.start_date },
-								OR: [{ is_current: { eq: true } }, { end_date: { gte: voteEvent.start_date } }],
+								...activeOnVoteDate,
 								post: {
 									organization: {
 										id: { in: voteEvent.organizations.map((o) => o.id) }
@@ -80,6 +84,9 @@ export async function queryPoliticiansVote(voteEvent: {
 				dissolution_date: true
 			},
 			memberships: {
+				__args: {
+					where: activeOnVoteDate
+				},
 				member: {
 					on_Organization: {
 						id: true
